@@ -1,7 +1,8 @@
 """Best one-line roast of overhyped AI agents.
 
 Angle: the promised employee behaves like the meeting it was
-meant to replace, and the invoice is the punchline.
+meant to replace, and paying for the minutes is the punchline.
+The line itself is kept exactly as first built for this account.
 """
 import os
 
@@ -12,6 +13,8 @@ LINE = (
 
 
 def validate(text):
+    if not isinstance(text, str):
+        raise TypeError("line must be text")
     assert 1 <= len(text) <= 160, "line outside 1-160 characters"
     assert text == text.strip() and "\n" not in text, "not one line"
     assert "  " not in text and text.count(".") == 1, "not one sentence"
